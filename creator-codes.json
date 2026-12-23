@@ -199,6 +199,31 @@
    "hash": "94092a4fa7def814fd0a508e8699f07a155e375618c17309bb404c9384dd841f",
    "months": 1200,
    "label": "lifetime-05"
+  },
+  {
+   "hash": "c84216f4c2179ac9d3735c78ba5da040425c57779aab005a84e78984b9d1a9b4",
+   "months": 1200,
+   "label": "lifetime-06"
+  },
+  {
+   "hash": "a1bd636a833766891c9f7ab99148be290f70b9782546a7cf7d512d9f3bf1b2be",
+   "months": 1200,
+   "label": "lifetime-07"
+  },
+  {
+   "hash": "6498e08512b4f65c52fb7f7060b5ba2dbfb3f666a14ab230391b3e514ee62d00",
+   "months": 1200,
+   "label": "lifetime-08"
+  },
+  {
+   "hash": "55a43d0ba86fae0c55aa7955b955e0f1b150b9a967e2d5f48d1ca1dcb3362803",
+   "months": 1200,
+   "label": "lifetime-09"
+  },
+  {
+   "hash": "630c3423497906251de74d43d86c4f7d5cfdea29818858a5e212d7e2879e2dc2",
+   "months": 1200,
+   "label": "lifetime-10"
   }
  ],
  "freeWeeks": [
