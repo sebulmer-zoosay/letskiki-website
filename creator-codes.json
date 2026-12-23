@@ -175,5 +175,21 @@
    "months": 12,
    "label": "prize-10"
   }
+ ],
+ "freeWeeks": [
+  {
+   "hash": "fa081066cac9caa8a6eb85181c1bd28340b072f15c08ddc991f2ceed5bdccf64",
+   "days": 7,
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "label": "january-free-week"
+  },
+  {
+   "hash": "6c6ab1a7ace43148713245f1c078217d8ff9f0eb18994646538d82a971524553",
+   "days": 2,
+   "from": "2026-12-23",
+   "to": "2027-01-31",
+   "label": "test-free-week"
+  }
  ]
 }
