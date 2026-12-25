@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run after any change to style.css, menu.js or kiki.js: python3 stamp.py
+"""Run after any change to style.css, menu.js, kiki.js or share.js: python3 stamp.py
 
 Phones keep an old copy of these files for a while. This adds a version, made from
 the file's contents, to every link to them, so a changed file is always fetched fresh.
@@ -7,7 +7,7 @@ the file's contents, to every link to them, so a changed file is always fetched 
 import glob, hashlib, os, re
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-names = ("style.css", "menu.js", "kiki.js")
+names = ("style.css", "menu.js", "kiki.js", "share.js")
 version = {n: hashlib.sha256(open(n, "rb").read()).hexdigest()[:8] for n in names}
 link = re.compile(r'(href|src)="[./]*(' + "|".join(map(re.escape, names)) + r')(?:\?v=\w*)?"')
 for page in glob.glob("*.html") + glob.glob("fr-ca/*.html"):

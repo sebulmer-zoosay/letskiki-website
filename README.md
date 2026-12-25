@@ -6,6 +6,8 @@ Search: each page has its own title, description, canonical address and sharing 
 
 Kiki: `kiki.js` swaps the picture inside each `<div class="kiki">` for a moving Kiki with the same drawing and moves as the app (`LiveKiki.kt`), and lets people turn Kiki all the way round. Without the script the ordinary picture stays. Keep the Pause button, and keep Kiki still for people whose device asks for less motion.
 
-**After any change to `style.css`, `menu.js` or `kiki.js`, run `python3 stamp.py` and commit the pages it updates.** Otherwise returning visitors see the new page with their phone's old saved styles.
+**After any change to `style.css`, `menu.js`, `kiki.js` or `share.js`, run `python3 stamp.py` and commit the pages it updates.** Otherwise returning visitors see the new page with their phone's old saved styles.
 
 Menu: the `<header>` menu is the same on every page, Home included, and the page you’re on is marked “You’re here” (French labels in `fr-ca/`). “Pick a language” opens `languages.html`, the flag buttons; Home doesn’t repeat them. “Get the app” goes straight to Google Play; every other option opens its own page, never a section of Home. Flags in `flags/` are from flag-icons (MIT), except Spain’s, which is the plain civil flag.
+
+Share and QR code: `share.js` opens the phone’s own share sheet, or copies the link. Keep its text neutral about the person sharing, and don’t add tracking. `qr-app.svg` opens the Google Play page and only shows on computers.
