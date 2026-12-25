@@ -8,4 +8,6 @@ Kiki: `kiki.js` swaps the picture inside each `<div class="kiki">` for a moving 
 
 Kiki’s voice: tapping the speech bubble plays `kiki-voice/*.mp3`. If you change a line’s words in `kiki.js` or a `data-hello`, record it again and update `VOICE` in `kiki.js`; a line without a recording has no bubble. The voice is Piper en_GB-cori-medium (CC BY 4.0, keep the credit on `credits.html`), shifted so it sounds like neither a man nor a woman.
 
-Menu: the `<header>` with the menu is the same on every page (French labels in `fr-ca/`). When you add a page, copy it in and add the new page to the menu everywhere. Flags in `flags/` are from flag-icons (MIT), except Spain’s, which is the plain civil flag.
+**After any change to `style.css`, `menu.js` or `kiki.js`, run `python3 stamp.py` and commit the pages it updates.** Otherwise returning visitors see the new page with their phone's old saved styles.
+
+Menu: the `<header>` menu is the same on every page, except that Home leaves out the links to things already on Home (French labels in `fr-ca/`). Flags in `flags/` are from flag-icons (MIT), except Spain’s, which is the plain civil flag.
