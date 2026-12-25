@@ -20,3 +20,8 @@ footer .social{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-
 .phrases{margin:0 0 8px}.phrases div{padding:10px 0;border-bottom:1px solid var(--soft)}.phrases dt{font-weight:700;font-size:1.1rem}.phrases dd{margin:0}
 .phrases .say{color:var(--deep);font-style:italic}
 .soon{background:var(--soft);border-left:5px solid var(--yellow);border-radius:8px;padding:10px 14px}
+.kiki{text-align:center}.kiki img{display:block;margin:0 auto}.kiki-tap{display:block;width:220px;max-width:100%;margin:0 auto;padding:0;border:0;border-radius:23%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.kiki-tap svg{display:block;width:100%;height:auto}
+.kiki-tap:focus-visible,.kiki-pause:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.kiki-says{display:flex;align-items:center;justify-content:center;min-height:3.2em;margin:8px auto 0;max-width:260px;font-weight:700;line-height:1.35;color:var(--deep)}
+.kiki-pause{min-height:44px;padding:8px 18px;border:2px solid var(--light);border-radius:999px;background:#fff;color:var(--deep);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.meet{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:0 0 24px;padding:20px;border:2px solid var(--light);border-radius:16px}.meet .kiki{flex:0 0 200px;margin:0 auto}.meet .kiki-tap{width:180px}.meet .bio{flex:1 1 300px}.meet h2{margin:0;font-size:1.5rem}.meet p{margin:.6em 0 0}.meet .kiki-says{margin-top:8px}
