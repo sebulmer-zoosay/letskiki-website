@@ -12,7 +12,7 @@
     'Say it your way.',
     'Your accent is gorgeous.',
     'Where shall we fly next?',
-    'Every brain learns its own way.',
+    'Go at your own pace.',
   ];
   const RAINBOW = ['#E40303', '#FF8C00', '#FFED00', '#008026', '#24408E', '#732982'];
   const LONG = [58, 62, 66, 66, 62, 58];
