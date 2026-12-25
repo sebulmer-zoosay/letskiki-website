@@ -7,11 +7,24 @@
   const boxes = [...document.querySelectorAll('.kiki')];
   if (!boxes.length) return;
 
+  // What Kiki says on a tap. The speech bubble says the words on screen out loud, from kiki-voice/<file>.mp3.
+  // Each entry is: the file, then how open the beak is (0 to 9), 20 times a second. A line without an entry stays silent.
+  const VOICE = {
+    'Hiya, I’m Kiki! Tap my bubble, or hold me and spin me.': ['hello', '009998646543028500332100000001161562099405321000000265321004985113664245212210999766543000'],
+    'Tap me for a dance.': ['dance', '01299037711550039965442221331000'],
+    'No tests here. Promise.': ['no-tests', '099913552200218874000000008978641221000'],
+    'Take your time, I’m not going anywhere.': ['take-your-time', '049216215995586783117888759457751000'],
+    '¡Hola! That’s hello in Spanish.': ['hola', '69999931000000473111145487643101354131696566412210000'],
+    'Say it your own way.': ['your-way', '0018503697436997321000'],
+    'Your accent is gorgeous.': ['accent', '069870763200222441473103999951333212221000'],
+    'Where shall we fly next?': ['fly-next', '0999456358200039787626785320001100000'],
+    'Go at your own pace.': ['own-pace', '0998333557996511388875313220000'],
+  };
   const LINES = [
     'No tests here. Promise.',
     'Take your time, I’m not going anywhere.',
     '¡Hola! That’s hello in Spanish.',
-    'Say it your way.',
+    'Say it your own way.',
     'Your accent is gorgeous.',
     'Where shall we fly next?',
     'Go at your own pace.',
@@ -68,8 +81,13 @@ ${[208, 304].map(x => inPlace([x, 276], `<g data-p="eye"><circle cx="${x}" cy="2
 <path data-p="lower" d="M236 314c4 10 14 20 26 22c10-2 16-8 18-14c-14 6-30 4-44-8z" fill="#E07B00"/>
 <g data-p="upper"><path d="M226 300c6-18 54-22 64-2c8 16-2 40-20 50c4-10 2-20-6-26c-10-6-28-6-38-22z" fill="#FFB000"/><path d="M240 290c10-6 28-6 36 0" stroke="#FFD66B" stroke-width="5" fill="none" stroke-linecap="round"/></g></g></g></g>
 </g>
-<g transform="translate(372 96)"><path d="M0 0h86a20 20 0 0 1 20 20v34a20 20 0 0 1-20 20H40l-26 22 4-22H0a20 20 0 0 1-20-20V20A20 20 0 0 1 0 0z" fill="#fff"/>
-<circle data-p="dot" cx="16" r="8" fill="#D4146E"/><circle data-p="dot" cx="43" r="8" fill="#FF8AC4"/><circle data-p="dot" cx="70" r="8" fill="#FFB000"/></g></svg>`;
+</svg>`;
+
+  // The speech bubble is its own button, so it is bigger than the logo's and shows a loudspeaker.
+  const bubble = `<svg viewBox="0 0 150 122" aria-hidden="true" focusable="false">
+<path d="M26 6h98a22 22 0 0 1 22 22v44a22 22 0 0 1-22 22H62l-30 24 5-24H26A22 22 0 0 1 4 72V28A22 22 0 0 1 26 6z" fill="#fff"/>
+<g class="kiki-quiet" fill="none" stroke="#A3105A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M42 42h13l18-14v44L55 58H42z" fill="#A3105A"/><path d="M88 39q9 11 0 22"/><path d="M102 29q17 21 0 42"/></g>
+<g class="kiki-loud"><circle data-p="dot" cx="45" r="10" fill="#D4146E"/><circle data-p="dot" cx="75" r="10" fill="#FF8AC4"/><circle data-p="dot" cx="105" r="10" fill="#FFB000"/></g></svg>`;
 
   // A pose lists what has moved; anything left out is still.
   const pose = p => ({ beak: 0, blink: 0, wink: 0, wings: 0, wave: 0, crest: 0, tilt: 0, lift: 0, ...p });
@@ -95,6 +113,18 @@ ${[208, 304].map(x => inPlace([x, 276], `<g data-p="eye"><circle cx="${x}" cy="2
   const birds = [];
   const buttons = [];
 
+  // One voice for the whole page, so two Kikis never talk at once.
+  const sound = new Audio();
+  sound.preload = 'none';
+  let talker = null; // the Kiki who is speaking
+  function hush() {
+    const who = talker;
+    talker = null;
+    sound.pause();
+    who?.();
+  }
+  sound.onended = sound.onerror = hush;
+
   function makeBird(box, n) {
     const img = box.querySelector('img');
     const tap = document.createElement('button');
@@ -102,7 +132,14 @@ ${[208, 304].map(x => inPlace([x, 276], `<g data-p="eye"><circle cx="${x}" cy="2
     tap.className = 'kiki-tap';
     tap.setAttribute('aria-label', `${img.alt}. Press to hear from Kiki, or turn Kiki with the left and right arrow keys, or Shift with up and down`);
     tap.innerHTML = drawing(n);
-    img.replaceWith(tap);
+    const talk = document.createElement('button');
+    talk.type = 'button';
+    talk.className = 'kiki-talk';
+    talk.innerHTML = bubble;
+    const stage = document.createElement('div');
+    stage.className = 'kiki-stage';
+    img.replaceWith(stage);
+    stage.append(tap, talk);
     const says = document.createElement('p');
     says.className = 'kiki-says';
     says.setAttribute('aria-live', 'polite');
@@ -121,7 +158,7 @@ ${[208, 304].map(x => inPlace([x, 276], `<g data-p="eye"><circle cx="${x}" cy="2
     box.append(says, row);
     buttons.push(pause);
 
-    const part = name => [...tap.querySelectorAll(`[data-p="${name}"]`)];
+    const part = name => [...stage.querySelectorAll(`[data-p="${name}"]`)];
     const one = name => part(name)[0];
     const [shadow, bird, crest, tail, farWings, body, feetBox, face, nearWings, beak, beakTop, beakSide, beakFront, sideLower, sideUpper, mouth, tongue, lower, upper] =
       ['shadow', 'bird', 'crest', 'tail', 'farWings', 'body', 'feet', 'face', 'nearWings', 'beak', 'beakTop', 'beakSide', 'beakFront', 'sideLower', 'sideUpper', 'mouth', 'tongue', 'lower', 'upper'].map(one);
@@ -257,7 +294,7 @@ ${[208, 304].map(x => inPlace([x, 276], `<g data-p="eye"><circle cx="${x}" cy="2
       set(tongue, { cy: 326 + 18 * open, rx: open && 11, ry: open && 5 + 5 * open });
       set(lower, { transform: `translate(0 ${24 * open})` });
       set(upper, { transform: `rotate(${-7 * open} 256 292)` });
-      dots.forEach((d, i) => set(d, { cy: 37 - 9 * open * (i === 1 ? 1 : .4) }));
+      dots.forEach((d, i) => set(d, { cy: 52 - 16 * open * (i === 1 ? 1 : .5) }));
     }
 
     // Turning. It runs beside the moves above, so Kiki can flap and turn at once.
@@ -354,7 +391,9 @@ ${[208, 304].map(x => inPlace([x, 276], `<g data-p="eye"><circle cx="${x}" cy="2
 
     let frame = 0, idle = 0, queue = [], seen = false, greeted = false, line = n * 3, trick = n * 2;
 
+    let speaking = false;
     function stop() {
+      if (speaking) hush();
       cancelAnimationFrame(frame); clearTimeout(idle);
       frame = 0; queue = [];
       draw(pose());
@@ -389,7 +428,43 @@ ${[208, 304].map(x => inPlace([x, 276], `<g data-p="eye"><circle cx="${x}" cy="2
       if (moving) headHome(300); else { faceFront(); steps = 0; }
       says.textContent = LINES[line++ % LINES.length];
       play(TRICKS[trick++ % TRICKS.length], 'talk');
+      showTalk();
     };
+
+    // Tapping the bubble says the words on screen out loud, and tapping it again stops.
+    function showTalk() {
+      talk.classList.toggle('on', speaking);
+      talk.setAttribute('aria-label', speaking ? 'Stop Kiki talking' : 'Hear Kiki say this out loud');
+      talk.hidden = !VOICE[says.textContent];
+    }
+    talk.onclick = () => {
+      if (speaking) return hush();
+      hush();
+      stop();
+      const [file, beak] = VOICE[says.textContent];
+      speaking = true;
+      talker = () => {
+        speaking = false;
+        cancelAnimationFrame(frame);
+        draw(pose());
+        showTalk();
+        if (moving && seen) rest();
+      };
+      const me = talker;
+      showTalk();
+      sound.src = `kiki-voice/${file}.mp3`;
+      sound.play().catch(() => { if (talker === me) hush(); });
+      if (!moving) return; // the voice still plays, and Kiki stays still
+      const step = () => {
+        if (talker !== me) return;
+        const s = sound.currentTime, i = s * 20, a = +(beak[Math.floor(i)] || 0), b = +(beak[Math.floor(i) + 1] || 0);
+        const open = (a + (b - a) * (i % 1)) / 9;
+        draw(pose({ beak: open, tilt: s ? 4 * sin(s * 4) : 0, wings: 14 * abs(sin(s * 2.6)) * min(1, s * 3), crest: 5 * open }));
+        frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    showTalk();
     draw(pose());
     // Says hello on first coming into view, and rests while off screen.
     new IntersectionObserver(([e]) => {
