@@ -232,7 +232,11 @@
    "days": 7,
    "from": "2027-01-01",
    "to": "2027-01-31",
-   "label": "january-free-week"
+   "label": "january-free-week",
+   "popup": {
+    "title": "A week of Premium, free",
+    "text": "Every level and every topic, with no ads."
+   }
   },
   {
    "hash": "6c6ab1a7ace43148713245f1c078217d8ff9f0eb18994646538d82a971524553",
