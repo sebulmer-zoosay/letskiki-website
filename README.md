@@ -8,4 +8,4 @@ Kiki: `kiki.js` swaps the picture inside each `<div class="kiki">` for a moving 
 
 **After any change to `style.css`, `menu.js` or `kiki.js`, run `python3 stamp.py` and commit the pages it updates.** Otherwise returning visitors see the new page with their phone's old saved styles.
 
-Menu: the `<header>` menu is the same on every page, Home included, and the page you’re on is marked “You’re here” (French labels in `fr-ca/`). Flags in `flags/` are from flag-icons (MIT), except Spain’s, which is the plain civil flag.
+Menu: the `<header>` menu is the same on every page, Home included, and the page you’re on is marked “You’re here” (French labels in `fr-ca/`). “Pick a language” opens `languages.html`, the flag buttons; Home doesn’t repeat them. Flags in `flags/` are from flag-icons (MIT), except Spain’s, which is the plain civil flag.
