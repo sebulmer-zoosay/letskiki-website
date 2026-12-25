@@ -6,4 +6,6 @@ Search: each page has its own title, description, canonical address and sharing 
 
 Kiki: `kiki.js` swaps the picture inside each `<div class="kiki">` for a moving Kiki with the same drawing and moves as the app (`LiveKiki.kt`), and lets people turn Kiki all the way round. Without the script the ordinary picture stays. Keep the Pause button, and keep Kiki still for people whose device asks for less motion.
 
-Menu: the `<header>` with the menu is the same on every page (French labels in `fr-ca/`). When you add a page, copy it in and add the new page to the menu everywhere. Flags in `flags/` are from flag-icons (MIT), except Spain’s, which is the plain civil flag.
+**After any change to `style.css`, `menu.js` or `kiki.js`, run `python3 stamp.py` and commit the pages it updates.** Otherwise returning visitors see the new page with their phone's old saved styles.
+
+Menu: the `<header>` menu is the same on every page, except that Home leaves out the links to things already on Home (French labels in `fr-ca/`). Flags in `flags/` are from flag-icons (MIT), except Spain’s, which is the plain civil flag.
