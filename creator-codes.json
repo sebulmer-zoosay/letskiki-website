@@ -235,7 +235,9 @@
    "label": "january-free-week",
    "popup": {
     "title": "A week of Premium, free",
-    "text": "Every level and every topic, with no ads."
+    "text": "Every level and every topic, with no ads.",
+    "titleFr": "Une semaine de Premium, gratuite",
+    "textFr": "Tous les niveaux et tous les sujets, sans publicité."
    }
   },
   {
