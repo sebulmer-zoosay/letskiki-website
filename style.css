@@ -15,3 +15,5 @@ footer{background:var(--soft);padding:20px;font-size:.9rem}footer p{max-width:76
 .lead{text-align:center;font-size:1.1rem;margin:0 0 24px}
 .next{margin-top:28px;padding:16px 18px;border:2px solid var(--light);border-radius:16px}.next h2{margin-top:0;font-size:1.3rem}.next h3{font-size:1.05rem;margin:.8em 0 .2em}
 footer .social{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-weight:700;color:var(--deep)}.soc{display:inline-flex;align-items:center;gap:6px;color:var(--deep);font-weight:700;text-decoration:none}.soc:hover span,.soc:focus span{text-decoration:underline}
+.hero .what{display:block;font-size:1.2rem;color:var(--deep);margin-top:.2em}
+.faq{margin-top:28px}.faq h2{font-size:1.3rem}.faq h3{font-size:1.05rem;margin:1em 0 .2em}.faq p{margin:0}
