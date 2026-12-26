@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact us · Let’s Kiki</title>
-<meta name="description" content="Contact Let’s Kiki, the LGBTQ+ friendly language speaking app. Email or phone us, and a real person will reply within 5 working days.">
-<link rel="stylesheet" href="/style.css?v=664ec3a8">
+<meta name="description" content="Contact Let’s Kiki, the LGBTQ+ friendly language speaking app. Send us a message, email or phone, and a real person will reply within 5 working days.">
+<link rel="stylesheet" href="/style.css?v=5fcc30e4">
 <link rel="canonical" href="https://letskiki.co.uk/contact.html">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#D4146E">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Let’s Kiki"><meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Contact us · Let’s Kiki"><meta property="og:description" content="Contact Let’s Kiki, the LGBTQ+ friendly language speaking app. Email or phone us, and a real person will reply within 5 working days."><meta property="og:url" content="https://letskiki.co.uk/contact.html">
+<meta property="og:title" content="Contact us · Let’s Kiki"><meta property="og:description" content="Contact Let’s Kiki, the LGBTQ+ friendly language speaking app. Send us a message, email or phone, and a real person will reply within 5 working days."><meta property="og:url" content="https://letskiki.co.uk/contact.html">
 <meta property="og:image" content="https://letskiki.co.uk/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kiki, the Let’s Kiki rainbow parrot">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/menu.js?v=69f58b6e" defer></script>
+<script src="/contact.js?v=9e9ce7a1" defer></script>
 </head>
 <body><div class="stripe"></div>
 <header><a class="brand" href="/"><img src="/kiki.svg" width="44" height="44" alt=""><span>Let’s Kiki</span></a>
@@ -22,10 +23,28 @@
 </nav></details></header>
 <main><h1>Contact us</h1>
 <p>A real person reads every message. We reply within 5 working days.</p>
+<form class="contact-form" hidden>
+<label>What’s it about?
+<select name="topic"><option>Anything else</option><option>The app</option><option>Billing or refunds</option><option>Privacy and your data</option><option>Safety</option></select></label>
+<label class="order" hidden>Google Play order number (optional)
+<input name="orderId" maxlength="100" autocomplete="off" aria-describedby="order-help"><small id="order-help">It starts with GPA and is in your Google Play receipt email. It helps us find your payment.</small></label>
+<label>Your name (optional)
+<input name="name" maxlength="100" autocomplete="name"></label>
+<label>Your email, so we can reply
+<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+<label>Your message
+<textarea name="message" rows="6" maxlength="4000" required aria-describedby="message-help"></textarea><small id="message-help">Please don’t include passwords or card details.</small></label>
+<label class="trap" aria-hidden="true">Leave this empty<input name="leaveEmpty" tabindex="-1" autocomplete="off"></label>
+<p class="small">We use what you send to reply to you. See our <a href="/privacy.html">privacy policy</a>.</p>
+<p class="said" role="status"></p>
+<p class="instead" hidden><a class="btn" href="mailto:help@letskiki.co.uk">Open my email app</a> <button class="btn" type="button">Copy my message</button></p>
+<button class="play" type="submit">Send</button>
+</form>
+<div class="contact-thanks" tabindex="-1" hidden><h2>Thank you. We’ve got your message.</h2><p>We’ll reply by email within 5 working days.</p></div>
 <p><strong>Email:</strong> <a href="mailto:help@letskiki.co.uk">help@letskiki.co.uk</a></p>
 <p><strong>Phone:</strong> <a href="tel:+447756139517">+44 7756 139517</a></p>
 <p><strong>In the app:</strong> Help &amp; info › Contact us.</p>
-<p>Please don’t send passwords or card details.</p>
+<p>However you get in touch, please don’t send passwords or card details.</p>
 <h2>Company details</h2>
 <p><strong>SE BULMER LTD</strong>, trading as Let’s Kiki. Registered in England and Wales, company number 14690326.</p>
 <p>Registered office: 128 City Road, London EC1V 2NX, United Kingdom. Formal legal notices go here, marked “Legal”.</p>

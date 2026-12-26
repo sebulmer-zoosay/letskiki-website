@@ -8,8 +8,10 @@ Kiki: `kiki.js` swaps the picture inside each `<div class="kiki">` for a moving 
 
 Kiki’s voice: tapping the speech bubble plays `kiki-voice/*.mp3`. If you change a line’s words in `kiki.js` or a `data-hello`, record it again and update `VOICE` in `kiki.js`; a line without a recording has no bubble. The voice is Piper en_GB-cori-medium (CC BY 4.0, keep the credit on `credits.html`), shifted so it sounds like neither a man nor a woman.
 
-**After any change to `style.css`, `menu.js`, `kiki.js` or `share.js`, run `python3 stamp.py` and commit the pages it updates.** Otherwise returning visitors see the new page with their phone's old saved styles.
+**After any change to `style.css`, `menu.js`, `kiki.js`, `share.js` or `contact.js`, run `python3 stamp.py` and commit the pages it updates.** Otherwise returning visitors see the new page with their phone's old saved styles.
 
 Menu: the `<header>` menu is the same on every page, Home included, and the page you’re on is marked “You’re here” (French labels in `fr-ca/`). “Pick a language” opens `languages.html`, the flag buttons; Home doesn’t repeat them. “Get the app” goes straight to Google Play; every other option opens its own page, never a section of Home. Flags in `flags/` are from flag-icons (MIT), except Spain’s, which is the plain civil flag.
 
 Share and QR code: `share.js` opens the phone’s own share sheet, or copies the link. Keep its text neutral about the person sharing, and don’t add tracking. `qr-app.svg` opens the Google Play page and only shows on computers.
+
+Contact form: `contact.js` sends the form on `contact.html` to our form service (code and setup in lets-kiki-android `tools/contact-relay`), which emails help@letskiki.co.uk. `contact-form.json` holds its address twice: `website` switches this form on, `app` switches on the forms in the app. Blank means off: the page then shows the email address only, and the app opens the person’s email app. Don’t switch either on until the privacy policy describing it is live. The address isn’t a secret; spam limits are in the service.
