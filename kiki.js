@@ -10,15 +10,15 @@
   // What Kiki says on a tap. The speech bubble says the words on screen out loud, from kiki-voice/<file>.mp3.
   // Each entry is: the file, then how open the beak is (0 to 9), 20 times a second. A line without an entry stays silent.
   const VOICE = {
-    'Hiya, I’m Kiki! Tap my bubble, or hold me and spin me.': ['hello', '009998646543028500332100000001161562099405321000000265321004985113664245212210999766543000'],
-    'Tap me for a dance.': ['dance', '01299037711550039965442221331000'],
-    'No tests here. Promise.': ['no-tests', '099913552200218874000000008978641221000'],
-    'Take your time, I’m not going anywhere.': ['take-your-time', '049216215995586783117888759457751000'],
-    '¡Hola! That’s hello in Spanish.': ['hola', '69999931000000473111145487643101354131696566412210000'],
-    'Say it in your own way.': ['your-way', '01299813457964325886432000'],
-    'Your accent is gorgeous.': ['accent', '069870763200222441473103999951333212221000'],
-    'Where shall we fly next?': ['fly-next', '0999456358200039787626785320001100000'],
-    'Go at your own pace.': ['own-pace', '0998333557996511388875313220000'],
+    'Hiya, I’m Kiki! Tap my bubble, or hold me and spin me.': ['hello', '01999887477712540113210000033930776086054225218960544499706554221000'],
+    'Tap me for a dance.': ['dance', '12891089405625975421431000'],
+    'No tests here. Promise.': ['no-tests', '1799943278250205553210001595421221000'],
+    'Take your time, I’m not going anywhere.': ['take-your-time', '29891129609497544205688840177543465332111000'],
+    '¡Hola! That’s hello in Spanish.': ['hola', '39999861660612667753243830643322320000'],
+    'Say it in your own way.': ['your-way', '058998955468557668875343221000'],
+    'Your accent is gorgeous.': ['accent', '0799097013486541143205988233312310000'],
+    'Where shall we fly next?': ['fly-next', '0599975747105965556300253100000'],
+    'Go at your own pace.': ['own-pace', '1999860445466541243213530000'],
   };
   const LINES = [
     'No tests here. Promise.',
@@ -452,7 +452,7 @@ ${[208, 304].map(x => inPlace([x, 276], `<g data-p="eye"><circle cx="${x}" cy="2
       };
       const me = talker;
       showTalk();
-      sound.src = `kiki-voice/${file}.mp3`;
+      sound.src = `kiki-voice/${file}.mp3?v=2`;
       sound.play().catch(() => { if (talker === me) hush(); });
       if (!moving) return; // the voice still plays, and Kiki stays still
       const step = () => {
