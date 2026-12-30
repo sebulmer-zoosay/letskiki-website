@@ -14,4 +14,8 @@ Menu: the `<header>` menu is the same on every page, Home included, and the page
 
 Share and QR code: `share.js` opens the phone’s own share sheet, or copies the link. Keep its text neutral about the person sharing, and don’t add tracking. `qr-app.svg` opens the Google Play page and only shows on computers.
 
+<<<<<<< HEAD
+Calendar reminder: `open.html` is the page behind `letskiki.co.uk/open`, the link the app can put in a calendar reminder. Its button opens the app, or Google Play if the app isn't there. Keep the address: it is saved in people's calendars. It's left out of the sitemap on purpose, and it should stay neutral, because other people may see the calendar.
+=======
 Contact form: `contact.js` sends the form on `contact.html` to our form service (code and setup in lets-kiki-android `tools/contact-relay`), which emails help@letskiki.co.uk. `contact-form.json` holds its address twice: `website` switches this form on, `app` switches on the forms in the app. Blank means off: the page then shows the email address only, and the app opens the person’s email app. Don’t switch either on until the privacy policy describing it is live. The address isn’t a secret; spam limits are in the service.
+>>>>>>> origin/main
