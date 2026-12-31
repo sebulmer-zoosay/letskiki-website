@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.letskiki.app",
+      "sha256_cert_fingerprints": [
+        "2F:41:A7:C7:EC:A8:76:06:EA:07:37:21:14:5F:74:3F:21:D0:70:4E:FA:67:AD:8A:D6:31:91:70:5E:CE:F7:39"
+      ]
+    }
+  }
+]
