@@ -224,6 +224,106 @@
    "hash": "630c3423497906251de74d43d86c4f7d5cfdea29818858a5e212d7e2879e2dc2",
    "months": 1200,
    "label": "lifetime-10"
+  },
+  {
+   "hash": "497858fa87e93ffa5dd88ee69625acc804ca1f3b74c4a76aa3af506f0e9dfd62",
+   "months": 12,
+   "label": "tester-01"
+  },
+  {
+   "hash": "b55ca6559f56c184a3e4eeb689f5df01792dbf6a3e73d336ca3370276ff122fe",
+   "months": 12,
+   "label": "tester-02"
+  },
+  {
+   "hash": "a8cbc5f27714e9c6dfead9d27273a840db51a48ed2be97b7bd125af6433a5bea",
+   "months": 12,
+   "label": "tester-03"
+  },
+  {
+   "hash": "a6c94dae9eb63da32a7db5fea4e358ca7bfa9f140fc69221a37234dbbb5c2dfb",
+   "months": 12,
+   "label": "tester-04"
+  },
+  {
+   "hash": "d0be13f8467bf5fbc933b6135af3d69a6f22a680d719556d35b3f9c743315026",
+   "months": 12,
+   "label": "tester-05"
+  },
+  {
+   "hash": "d0607bc8e98cb536478818084aa381359d073b531fc8ced0b6c796b89f2a050b",
+   "months": 12,
+   "label": "tester-06"
+  },
+  {
+   "hash": "7b46adc8842b56da311d0815878cd890ba4090065239a02e778eeb32cbee6030",
+   "months": 12,
+   "label": "tester-07"
+  },
+  {
+   "hash": "69197e9b464cac3567074c6215f1c94c577c02243937d6008fb26bb93e90d540",
+   "months": 12,
+   "label": "tester-08"
+  },
+  {
+   "hash": "19bacb19bd94690ec87d0e6ce0ddc67e7ad02ec6f63da603d8cb7702053e8e02",
+   "months": 12,
+   "label": "tester-09"
+  },
+  {
+   "hash": "bdc46d711efffc1a70cded42babd07185451a5f332c66ab139f379e61d1c9ec0",
+   "months": 12,
+   "label": "tester-10"
+  },
+  {
+   "hash": "e1b5c54bbd5b4463a81ea57dce8b0c73ae8ba53d09c3d7621e45385e1c600e29",
+   "months": 12,
+   "label": "tester-11"
+  },
+  {
+   "hash": "5927e0a1d156e74587d69d9d394a9e1e6f8b9433dcac8cde796d9480e97531f4",
+   "months": 12,
+   "label": "tester-12"
+  },
+  {
+   "hash": "15a3dbf2db742b46d2ebcd5d7584f6d28bafd4b6b3f8a3b41eb17d1390b05ede",
+   "months": 12,
+   "label": "tester-13"
+  },
+  {
+   "hash": "9c2b5d8ae7f0cf6cd57600efb766c47ade5507e5abced720adbc0c72a5c2c5d7",
+   "months": 12,
+   "label": "tester-14"
+  },
+  {
+   "hash": "bce1ca0f3dc09bfaa12c8e75ebbba554346c26bd55d2d45d2874738826c85172",
+   "months": 12,
+   "label": "tester-15"
+  },
+  {
+   "hash": "9749b2e8922d0ecdea7f10dd3c167083b9035c31d9460c9b992f56071619f67f",
+   "months": 12,
+   "label": "tester-16"
+  },
+  {
+   "hash": "420f5e64b9c3b85079adb5e2dd036e49d3ee3873148d2cbc5cf4f337dea91da0",
+   "months": 12,
+   "label": "tester-17"
+  },
+  {
+   "hash": "5eea9ed4d5b3d9e51bcb85ffae869d8cc195d63065b040055a38a68c43d2177c",
+   "months": 12,
+   "label": "tester-18"
+  },
+  {
+   "hash": "7f5cab566410c3df1b32920a03f8fe0a74e8309957c5eea46fe76833e084ece4",
+   "months": 12,
+   "label": "tester-19"
+  },
+  {
+   "hash": "808f4ab673c3332e94f4993f56c35cb7b91720e324292073e14d4c7080bbc9f3",
+   "months": 12,
+   "label": "tester-20"
   }
  ],
  "freeWeeks": [
